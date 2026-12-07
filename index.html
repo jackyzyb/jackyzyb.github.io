@@ -13,6 +13,7 @@
 <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header page-width">
+        <h1 id="intro-title">Hi I'm <strong>Yibo Jacky Zhang</strong></h1>
         <nav aria-label="Main navigation">
             <a href="my_cv.pdf">CV</a>
             <a href="https://yiboz407f.myportfolio.com">CLICKBAIT</a>
@@ -21,15 +22,15 @@
 
     <main id="main" class="page-width">
         <section class="intro" id="about" aria-labelledby="intro-title">
-            <div class="intro-heading">
-                <p class="greeting">Hi, I’m</p>
-                <h1 id="intro-title">Yibo Jacky Zhang</h1>
-            </div>
+            <figure class="portrait">
+                <img src="profile_photo_4.jpg" width="1209" height="1897" alt="Yibo Zhang smiling aboard Caltrain" fetchpriority="high">
+                <figcaption>me on Caltrain,<br> caught off guard by the flash</figcaption>
+            </figure>
             <div class="intro-copy">
                 <p>I am a PhD student in the Department of Computer Science at Stanford University, where I am fortunate to be advised by <a href="https://cs.stanford.edu/~sanmi/index.html">Sanmi Koyejo</a>. I am also a member of the <a href="https://neuroscience.stanford.edu/initiatives-centers/center-mind-brain-computation-and-technology">Mind, Brain, Computation and Technology (MBCT)</a> program at the Wu Tsai Neurosciences Institute.</p>
                 <p>My research focuses on <strong>learning in complex systems</strong>. I like to solve fundamental problems through theoretical research that leads to real-world solutions.</p> 
                 
-                <p>A system’s capability can scale with its complexity through learning, a principle fundamental to intelligence. What interests me is not only that such scaling occurs, but also the science of learning in complex systems behind it. From this perspective, one insight I often find inspiring is that a system can be described at many resolutions: components can be composed into larger ones, and a unity can be decomposed into parts. Each resolution may reveal unique and interesting structures.</p>
+                <p> A system’s capability can scale with its complexity through learning, a principle fundamental to intelligence. What interests me is not only that such scaling occurs, but also the science of learning in complex systems behind it. From this perspective, one insight I often find inspiring is that a system can be described at many resolutions: components can be composed into larger ones, and a unity can be decomposed into parts. Each resolution may reveal unique and interesting structures.</p>
 
                 <p>For example, it is standard to treat a neural net as a single model trained end to end with backpropagation. When viewing a neural net as multi-component system, we discover that component-wise local synthetic gradients (a gradient version of TD learning) can be more sample efficient <a href="https://arxiv.org/abs/2605.27946">[ZTK26]</a>. On the other hand, compound AI and multi-agent systems are usually treated as a collection of models, and viewing them as an entity allows alignment to preferences defined over the entire system <a href="https://arxiv.org/abs/2502.17721">[WZD+25]</a>. Given this freedom to move across resolutions, I find field theory an elegant language for describing learning in complex dynamical systems <a href="https://arxiv.org/abs/2504.16115v2">[ZK25a</a>,<a href="https://openreview.net/pdf?id=f5tzNPen5W">ZK25b]</a>.</p>
 
@@ -38,10 +39,6 @@
                     <li><a href="mailto:yiboz@stanford.edu">yiboz@stanford.edu</a></li>
                 </ul>
             </div>
-            <figure class="portrait">
-                <img src="profile_photo_3.jpg" width="1047" height="1047" alt="Yibo Zhang by the water in Vancouver" fetchpriority="high">
-                <figcaption></figcaption>
-            </figure>
         </section>
 
         <section class="research section" id="research" aria-labelledby="research-title">
@@ -92,190 +89,157 @@
                 <summary>
                     <span class="disclosure-title">All publications &amp; preprints</span>
                 </summary>
-                <section class="publication-year" aria-labelledby="year-2026">
-                    <h3 id="year-2026">2026</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Is Backpropagation Optimal? When Synthetic Gradients Improve Sample Efficiency</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2605.27946">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Yibo Jacky Zhang, Zeyu Tang, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2026.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>In-Situ Behavioral Evaluation for LLM Fairness, Not Standardized-Test Scores</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2605.12530">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Zeyu Tang, Sang T. Truong, Deonna Owens, Shreyas Sharma, Yibo Jacky Zhang, Brando Miranda, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Conference on Language Modeling (COLM), 2026.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Latent Adversarial Regularization for Offline Preference Optimization</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2601.22083">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Enyi Jiang, Yibo Jacky Zhang, Yinglun Xu, Andreas Haupt, Nancy Amato, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Preprint, 2026.</p>
-                        </article>
-                    </div>
-                </section>
-                <section class="publication-year" aria-labelledby="year-2025">
-                    <h3 id="year-2025">2025</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Improving Single-round Active Adaptation: A Prediction Variability Perspective</h4>
-                                <span class="paper-links"><a href="https://openreview.net/pdf?id=Vthqn5VE7L">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Xiaoyang Wang, Yibo Jacky Zhang, Olawale Elijah Salaudeen, Mingyuan Wu, Hongpeng Guo, Chaoyang He, Klara Nahrstedt, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Transactions on Machine Learning Research (TMLR), 2025.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Exploring Learnability in Dynamical Stochastic Networks: A Field-Theoretic Approach</h4>
-                                <span class="paper-links"><a href="https://openreview.net/pdf?id=f5tzNPen5W">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Yibo Jacky Zhang, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Symmetry and Geometry in Neural Representations (NeurReps) Workshop at NeurIPS 2025.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>A Framework for Objective-Driven Dynamical Stochastic Fields</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2504.16115v2">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Yibo Jacky Zhang, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Preprint, 2025.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Aligning Compound AI Systems via System-level DPO</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2502.17721">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Xiangwen Wang*, Yibo Jacky Zhang*, Zhoujie Ding, Katherine Tsai, Sanmi Koyejo.</p>
-                            <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2025.</p>
-                        </article>
-                    </div>
-                </section>
-                <section class="publication-year" aria-labelledby="year-2024">
-                    <h3 id="year-2024">2024</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Probing Human Visual Robustness with Neurally-Guided Deep Neural Networks</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/pdf/2405.02564">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Zhenan Shao, Linjian Ma, Yiqing Zhou, Yibo Jacky Zhang, Sanmi Koyejo, Bo Li, Diane M Beck.</p>
-                            <p class="paper-venue">Preprint, 2024.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Can Public Large Language Models Help Private Cross-device Federated Learning?</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2305.12132">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Boxin Wang, Yibo Jacky Zhang, Yuan Cao, Bo Li, H. Brendan McMahan, Sewoong Oh, Zheng Xu, Manzil Zaheer.</p>
-                            <p class="paper-venue">NAACL 2024.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Principled Federated Domain Adaptation: Gradient Projection and Auto-Weighting</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2302.05049">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Enyi Jiang*, Yibo Jacky Zhang*, Oluwasanmi Koyejo.</p>
-                            <p class="paper-venue">International Conference on Learning Representations (ICLR), 2024.</p>
-                        </article>
-                    </div>
-                </section>
-                <section class="publication-year" aria-labelledby="year-2022">
-                    <h3 id="year-2022">2022</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Batch Active Learning from the Perspective of Sparse Approximation</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2211.00246">[paper]</a><wbr><a href="./files/neurips22-AL-sparse.pdf">[poster]</a></span>
-                            </div>
-                            <p class="paper-authors">Maohao Shen*, Bowen Jiang*, Jacky Y. Zhang*, Oluwasanmi Koyejo.</p>
-                            <p class="paper-venue">NeurIPS 2022 Workshop on Human in the Loop Learning.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Adversarially Robust Models may not Transfer Better: Sufficient Conditions for Domain Transferability from the View of Regularization</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2202.01832">[paper]</a><wbr><a href="./files/icml22-poster.pdf">[poster]</a><wbr><a href="https://slideslive.com/38983737/adversarially-robust-models-may-not-transfer-better-domain-transferability-from-the-view-of-regularization?ref=search-presentations-Adversarially+Robust+Models+may+not+Transfer+Better">[talk]</a></span>
-                            </div>
-                            <p class="paper-authors">Xiaojun Xu*, Jacky Y. Zhang*, Evelyn Ma, Danny Son, Oluwasanmi Koyejo, Bo Li</p>
-                            <p class="paper-venue">International Conference on Machine Learning (ICML), 2022.</p>
-                        </article>
-                    </div>
-                </section>
-                <section class="publication-year" aria-labelledby="year-2021">
-                    <h3 id="year-2021">2021</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Bayesian Coresets: Revisiting the Nonconvex Optimization Perspective</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2007.00715">[paper]</a><wbr><a href="./files/bayesian_coreset_optimization_aistais_poster.pdf">[poster]</a><wbr><a href="https://slideslive.at/38953354/bayesian-coresets-revisiting-the-nonconvex-optimization-perspective?ref=search">[short talk]</a><wbr><a href="https://slideslive.at/38953402/oral-bayesian-coresets-revisiting-the-nonconvex-optimization-perspective?ref=speaker-17421-latest">[long talk]</a></span>
-                            </div>
-                            <p class="paper-authors">Jacky Y. Zhang, Rajiv Khanna, Anastasios Kyrillidis, Oluwasanmi Koyejo.</p>
-                            <p class="paper-venue">International Conference on Artificial Intelligence and Statistics (AISTATS), 2021. (Oral)</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Uncovering the Connections Between Adversarial Transferability and Knowledge Transferability</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/2006.14512">[paper]</a><wbr><a href="./files/poster-transferability-ICML21.pdf">[poster]</a><wbr><a href="https://slideslive.com/38958855/uncovering-the-connections-between-adversarial-transferability-and-knowledge-transferability?ref=search">[talk]</a></span>
-                            </div>
-                            <p class="paper-authors">Kaizhao Liang*, Jacky Y. Zhang*, Boxin Wang, Zhuolin Yang, Oluwasanmi Koyejo, Bo Li</p>
-                            <p class="paper-venue">International Conference on Machine Learning (ICML), 2021.</p>
-                        </article>
-                        <article class="paper">
-                            <h4>Labeling Cost-Sensitive Batch Active Learning for Brain Tumor Segmentation</h4>
-                            <p class="paper-authors">Maohao Shen, Jacky Y. Zhang, Leihao Chen, Weiman Yan, Neel Jani, Brad Sutton, Oluwasanmi Koyejo.</p>
-                            <p class="paper-venue">International Symposium on Biomedical Imaging (ISBI), 2021.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Robusta: Robust AutoML for Feature Selection via Reinforcement Learning</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/pdf/2101.05950.pdf">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Xiaoyang Wang, Bo Li, Yibo Zhang, Bhavya Kailkhura, Klara Nahrstedt.</p>
-                            <p class="paper-venue">AAAI 2021 Workshop Towards Robust, Secure and Efficient Machine Learning.</p>
-                        </article>
-                    </div>
-                </section>
-                <section class="publication-year" aria-labelledby="year-2019">
-                    <h3 id="year-2019">2019</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Learning Sparse Distributions using Iterative Hard Thresholding</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/1910.13389">[paper]</a><wbr><a href="./files/distIHT_poster.pdf">[poster]</a></span>
-                            </div>
-                            <p class="paper-authors">Jacky Y. Zhang, Rajiv Khanna, Anastasios Kyrillidis, Oluwasanmi Koyejo.</p>
-                            <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2019.</p>
-                        </article>
-                    </div>
-                </section>
-                <section class="publication-year" aria-labelledby="year-2018">
-                    <h3 id="year-2018">2018</h3>
-                    <div class="year-papers">
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>Maximizing Monotone DR-submodular Continuous Functions by Derivative-free Optimization</h4>
-                                <span class="paper-links"><a href="https://arxiv.org/abs/1810.06833">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Yibo Zhang, Chao Qian, Ke Tang.</p>
-                            <p class="paper-venue">Preprint: arXiv 1810.06833, 2018.</p>
-                        </article>
-                        <article class="paper">
-                            <div class="paper-heading">
-                                <h4>On Multiset Selection with Size Constraints</h4>
-                                <span class="paper-links"><a href="https://pdfs.semanticscholar.org/4b4e/2d0699918230e0905a2249ce12dc244514b9.pdf">[paper]</a></span>
-                            </div>
-                            <p class="paper-authors">Chao Qian, Yibo Zhang, Ke Tang, Xin Yao.</p>
-                            <p class="paper-venue">AAAI Conference on Artificial Intelligence (AAAI), 2018.</p>
-                        </article>
-                    </div>
-                </section>
+                <ul class="publication-list" role="list">
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Is Backpropagation Optimal? When Synthetic Gradients Improve Sample Efficiency</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2605.27946">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Yibo Jacky Zhang, Zeyu Tang, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2026.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>In-Situ Behavioral Evaluation for LLM Fairness, Not Standardized-Test Scores</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2605.12530">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Zeyu Tang, Sang T. Truong, Deonna Owens, Shreyas Sharma, Yibo Jacky Zhang, Brando Miranda, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Conference on Language Modeling (COLM), 2026.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Latent Adversarial Regularization for Offline Preference Optimization</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2601.22083">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Enyi Jiang, Yibo Jacky Zhang, Yinglun Xu, Andreas Haupt, Nancy Amato, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Preprint, 2026.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Improving Single-round Active Adaptation: A Prediction Variability Perspective</h3>
+                            <span class="paper-links"><a href="https://openreview.net/pdf?id=Vthqn5VE7L">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Xiaoyang Wang, Yibo Jacky Zhang, Olawale Elijah Salaudeen, Mingyuan Wu, Hongpeng Guo, Chaoyang He, Klara Nahrstedt, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Transactions on Machine Learning Research (TMLR), 2025.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Exploring Learnability in Dynamical Stochastic Networks: A Field-Theoretic Approach</h3>
+                            <span class="paper-links"><a href="https://openreview.net/pdf?id=f5tzNPen5W">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Yibo Jacky Zhang, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Symmetry and Geometry in Neural Representations (NeurReps) Workshop at NeurIPS 2025.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>A Framework for Objective-Driven Dynamical Stochastic Fields</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2504.16115v2">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Yibo Jacky Zhang, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Preprint, 2025.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Aligning Compound AI Systems via System-level DPO</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2502.17721">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Xiangwen Wang*, Yibo Jacky Zhang*, Zhoujie Ding, Katherine Tsai, Sanmi Koyejo.</p>
+                        <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2025.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Probing Human Visual Robustness with Neurally-Guided Deep Neural Networks</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/pdf/2405.02564">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Zhenan Shao, Linjian Ma, Yiqing Zhou, Yibo Jacky Zhang, Sanmi Koyejo, Bo Li, Diane M Beck.</p>
+                        <p class="paper-venue">Preprint, 2024.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Can Public Large Language Models Help Private Cross-device Federated Learning?</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2305.12132">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Boxin Wang, Yibo Jacky Zhang, Yuan Cao, Bo Li, H. Brendan McMahan, Sewoong Oh, Zheng Xu, Manzil Zaheer.</p>
+                        <p class="paper-venue">NAACL 2024.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Principled Federated Domain Adaptation: Gradient Projection and Auto-Weighting</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2302.05049">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Enyi Jiang*, Yibo Jacky Zhang*, Oluwasanmi Koyejo.</p>
+                        <p class="paper-venue">International Conference on Learning Representations (ICLR), 2024.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Batch Active Learning from the Perspective of Sparse Approximation</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2211.00246">[paper]</a><wbr><a href="./files/neurips22-AL-sparse.pdf">[poster]</a></span>
+                        </div>
+                        <p class="paper-authors">Maohao Shen*, Bowen Jiang*, Jacky Y. Zhang*, Oluwasanmi Koyejo.</p>
+                        <p class="paper-venue">NeurIPS 2022 Workshop on Human in the Loop Learning.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Adversarially Robust Models may not Transfer Better: Sufficient Conditions for Domain Transferability from the View of Regularization</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2202.01832">[paper]</a><wbr><a href="./files/icml22-poster.pdf">[poster]</a><wbr><a href="https://slideslive.com/38983737/adversarially-robust-models-may-not-transfer-better-domain-transferability-from-the-view-of-regularization?ref=search-presentations-Adversarially+Robust+Models+may+not+Transfer+Better">[talk]</a></span>
+                        </div>
+                        <p class="paper-authors">Xiaojun Xu*, Jacky Y. Zhang*, Evelyn Ma, Danny Son, Oluwasanmi Koyejo, Bo Li</p>
+                        <p class="paper-venue">International Conference on Machine Learning (ICML), 2022.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Bayesian Coresets: Revisiting the Nonconvex Optimization Perspective</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2007.00715">[paper]</a><wbr><a href="./files/bayesian_coreset_optimization_aistais_poster.pdf">[poster]</a><wbr><a href="https://slideslive.at/38953354/bayesian-coresets-revisiting-the-nonconvex-optimization-perspective?ref=search">[short talk]</a><wbr><a href="https://slideslive.at/38953402/oral-bayesian-coresets-revisiting-the-nonconvex-optimization-perspective?ref=speaker-17421-latest">[long talk]</a></span>
+                        </div>
+                        <p class="paper-authors">Jacky Y. Zhang, Rajiv Khanna, Anastasios Kyrillidis, Oluwasanmi Koyejo.</p>
+                        <p class="paper-venue">International Conference on Artificial Intelligence and Statistics (AISTATS), 2021. (Oral)</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Uncovering the Connections Between Adversarial Transferability and Knowledge Transferability</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/2006.14512">[paper]</a><wbr><a href="./files/poster-transferability-ICML21.pdf">[poster]</a><wbr><a href="https://slideslive.com/38958855/uncovering-the-connections-between-adversarial-transferability-and-knowledge-transferability?ref=search">[talk]</a></span>
+                        </div>
+                        <p class="paper-authors">Kaizhao Liang*, Jacky Y. Zhang*, Boxin Wang, Zhuolin Yang, Oluwasanmi Koyejo, Bo Li</p>
+                        <p class="paper-venue">International Conference on Machine Learning (ICML), 2021.</p>
+                    </li>
+                    <li class="paper">
+                        <h3>Labeling Cost-Sensitive Batch Active Learning for Brain Tumor Segmentation</h3>
+                        <p class="paper-authors">Maohao Shen, Jacky Y. Zhang, Leihao Chen, Weiman Yan, Neel Jani, Brad Sutton, Oluwasanmi Koyejo.</p>
+                        <p class="paper-venue">International Symposium on Biomedical Imaging (ISBI), 2021.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Robusta: Robust AutoML for Feature Selection via Reinforcement Learning</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/pdf/2101.05950.pdf">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Xiaoyang Wang, Bo Li, Yibo Zhang, Bhavya Kailkhura, Klara Nahrstedt.</p>
+                        <p class="paper-venue">AAAI 2021 Workshop Towards Robust, Secure and Efficient Machine Learning.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Learning Sparse Distributions using Iterative Hard Thresholding</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/1910.13389">[paper]</a><wbr><a href="./files/distIHT_poster.pdf">[poster]</a></span>
+                        </div>
+                        <p class="paper-authors">Jacky Y. Zhang, Rajiv Khanna, Anastasios Kyrillidis, Oluwasanmi Koyejo.</p>
+                        <p class="paper-venue">Neural Information Processing Systems (NeurIPS), 2019.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>Maximizing Monotone DR-submodular Continuous Functions by Derivative-free Optimization</h3>
+                            <span class="paper-links"><a href="https://arxiv.org/abs/1810.06833">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Yibo Zhang, Chao Qian, Ke Tang.</p>
+                        <p class="paper-venue">Preprint: arXiv 1810.06833, 2018.</p>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-heading">
+                            <h3>On Multiset Selection with Size Constraints</h3>
+                            <span class="paper-links"><a href="https://pdfs.semanticscholar.org/4b4e/2d0699918230e0905a2249ce12dc244514b9.pdf">[paper]</a></span>
+                        </div>
+                        <p class="paper-authors">Chao Qian, Yibo Zhang, Ke Tang, Xin Yao.</p>
+                        <p class="paper-venue">AAAI Conference on Artificial Intelligence (AAAI), 2018.</p>
+                    </li>
+                </ul>
             </details>
         </section>
 
@@ -297,31 +261,7 @@
             </dl>
         </section>
 
-        <section class="outside section" id="outside" aria-labelledby="outside-title">
-            <h2 id="outside-title">Misc.</h2>
-            <p class="pondering">I like to ponder random things. For example: Would aliens also have their mouths near their brains? Will artificial and biological intelligence eventually converge? How much could I contribute to scientific progress if I were sent back in time 1000 years? And, most importantly, why are you still reading all this nonsense?</p>
-            <div class="interests">
-                <figure class="interest">
-                    <a class="interest-image" href="https://www.mattstuart.com/all-that-life-can-afford" aria-label="Explore Matt Stuart’s photography">
-                        <img src="photo.jpeg" alt="People shielding their eyes from the sun on a busy street with red double-decker buses" width="2000" height="1326" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>
-                        <span class="interest-label">Photographer of today</span>
-                        <a href="https://www.mattstuart.com/all-that-life-can-afford">Matt Stuart</a>
-                    </figcaption>
-                </figure>
-                <figure class="interest">
-                    <a class="interest-image music-image" href="https://www.youtube.com/watch?v=pTmTlwZcli0" aria-label="Listen to A Love Song by EGO WRAPPIN’">
-                        <img src="song_cover.jpeg" alt="A Love Song cover art" width="500" height="500" loading="lazy" decoding="async">
-                    </a>
-                    <figcaption>
-                        <span class="interest-label">Music of today</span>
-                        <a href="https://www.youtube.com/watch?v=pTmTlwZcli0">A Love Song</a><span class="music-artist"> · EGO WRAPPIN’</span>
-                    </figcaption>
-                </figure>
-            </div>
-            <p class="aside">I will probably update these tomorrow almost surely with high probability.</p>
-        </section>
+
     </main>
 
     <footer class="site-footer page-width">
