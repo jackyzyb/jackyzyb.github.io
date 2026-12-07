@@ -430,6 +430,10 @@ summary:hover .disclosure-title {
 }
 
 @media (max-width: 700px) {
+    :root {
+        --body-size: 1rem;
+    }
+
     .page-width {
         width: calc(100% - 40px);
     }
@@ -449,14 +453,19 @@ summary:hover .disclosure-title {
 
     .portrait figcaption {
         margin-top: 8px;
+        font-size: 0.8125rem;
     }
 
     h2 {
-        font-size: 1.75rem;
+        font-size: 1.625rem;
     }
 
     .section {
         padding-block: 32px 36px;
+    }
+
+    .paper h3 {
+        font-size: 1.0625rem;
     }
 
     .all-publications summary {
@@ -487,13 +496,23 @@ summary:hover .disclosure-title {
 }
 
 @media (max-width: 420px) {
+    .page-width {
+        width: calc(100% - 32px);
+    }
+
     .site-header {
-        gap: 12px;
+        gap: 8px;
         padding-block: 12px;
     }
 
     .site-header nav {
-        gap: 18px;
+        gap: 8px;
+        font-size: 0.875rem;
+    }
+
+    .portrait {
+        float: none;
+        margin-inline: auto;
     }
 
     .interests {
