@@ -577,14 +577,23 @@ summary:hover .disclosure-title {
     max-width: 54rem;
 }
 
-.figure-pair {
+.figure-pair,
+.simulation-figures {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
     gap: 1.5rem;
     margin-block: clamp(1.75rem, 4vw, 3rem);
 }
 
-.figure-pair figure {
+.figure-pair {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+
+.simulation-figures {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.figure-pair figure,
+.simulation-figures figure {
     margin-block: 0;
 }
 
@@ -631,7 +640,7 @@ summary:hover .disclosure-title {
     border-top: 1px solid var(--rule);
 }
 
-.blog-post .expert-simulation {
+.blog-post .simulation-figures figure {
     max-width: 28rem;
 }
 
