@@ -3,31 +3,233 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A forthcoming companion post on backpropagation and synthetic gradients.">
-    <meta name="theme-color" content="#ffffff">
-    <title>Is Backpropagation Optimal? | Yibo Jacky Zhang</title>
+    <meta name="description" content="Should Every Neuron Learn from the Same Global Loss?">
+    <meta name="theme-color" content="#f8f5ef">
+    <title>Should Every Neuron Learn from the Same Global Loss? | Yibo Jacky Zhang</title>
     <link rel="stylesheet" href="../mystyle.css">
 </head>
-<body>
+<body class="blog-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="site-header page-width blog-width" aria-label="Blog navigation">
+    <nav class="site-header page-width" aria-label="Blog navigation">
         <a href="../index.html#research"><span aria-hidden="true">←</span> Selected research</a>
     </nav>
 
-    <main id="main" class="page-width blog-width">
+    <main id="main" class="page-width">
         <article class="blog-post">
-            <header>
-                <h1>
-                    Is backpropagation optimal?<br>
-                    When Synthetic Gradients Improve Sample Efficiency
-                </h1>
-                <p>Yibo Jacky Zhang, Zeyu Tang, and Sanmi Koyejo<br>
-                    Stanford University · NeurIPS 2026</p>
+            <header class="article-intro">
+                <h1>Should Every Neuron Learn from the Same Global Loss?</h1>
+                <address class="byline">By <a href="https://yiboz.me/" rel="author">Yibo Jacky Zhang</a></address>
+                <p>A puzzle bothered me so much that I had to dig into it, and I ended up writing a [<a href="https://arxiv.org/pdf/2605.27946">paper</a>] just to get it out of my head. Unfortunately, the paper raised more questions than it answered.</p>
+                <p>Nonetheless, I want to share with you the puzzle that bugged me: <strong><em>backpropagation doesn&#39;t seem to always make sense from a credit assignment perspective!</em></strong> Let me explain.</p>
             </header>
-            <figure>
-                <img src="sgprop-figures/credit-assignment.jpg" width="1600" height="775" alt="A soccer play: a pass, a cross, and a shot that the keeper saves. Dashed arrows lead from the final &quot;no goal&quot; back to each player, asking whose fault it was.">
+
+            <h2>Blog but I respect your time</h2>
+            <p>In neural networks, the final loss term is the collective result of an enormous number of neurons across many layers. Backpropagation (BP) directly uses the same global final loss term to adjust every neuron&#39;s behavior: each of them calculates the derivative of the same global loss term. It&#39;s like, in a very loose analogy, every employee at a big company learns to work by only staring at the company&#39;s stock value. From a credit assignment perspective, this is weird. </p>
+            <p>So what&#39;s the alternative? Credit assignment has been a longstanding problem in reinforcement learning and neuroscience. For example, in RL, directly using the observed reward is referred to as a Monte Carlo (MC) method. The golden alternative is temporal difference (TD) learning (<a href="https://doi.org/10.1007/BF00115009">Sutton, 1988</a>), which sits at the core of many popular RL methods today. Well, it turns out there&#39;s a gradient version of TD learning, called synthetic gradients (SG) (<a href="https://proceedings.mlr.press/v70/jaderberg17a.html">Jaderberg et al., 2017</a>, <a href="https://proceedings.mlr.press/v70/czarnecki17a.html">Czarnecki et al., 2017</a>), which has fallen out of favor due to limited empirical success. </p>
+            <p><strong>But why is TD useful while SG, as the gradient version of TD, seems not? Or, when and how can SG be useful?</strong> </p>
+            <p>In this work, we did theoretical analysis investigating this question by comparing their gradient estimation MSE. The takeaways are really the existence of a regime where local synthetic gradients can be more sample efficient in gradient estimations than BP, and the conditions when that could happen, as shown below.</p>
+            <figure class="takeaway-figure">
+                <img src="sgprop-figures/gradient-estimation-regimes.jpg" width="1000" height="981" alt="takeaways">
+                <div>
+                    <p><strong>When is SG more likely to be sample efficient than BP?</strong></p>
+                    <dl>
+                        <dt>Task</dt>
+                        <dd>(A. 1) Few data or learning signal is noisy</dd>
+                        <dt>Architecture</dt>
+                        <dd>(A. 2) Stochastic computation</dd>
+                        <dd>(A. 3) Sparsely connected network</dd>
+                        <dt>Training</dt>
+                        <dd>(B) informative local representations</dd>
+                    </dl>
+                </div>
+                <figcaption>
+                    <em>Figure: There exists a regime where local synthetic gradients (SG) can be more sample efficient in gradient estimation.</em>
+                </figcaption>
             </figure>
-            <p>In progress. Please come back later!</p>
+            <p>Finally, beyond this work, I think making SG’s advantage practical may require new architectures and training design. But, <strong>BP may not be the most sample efficient learning rule after all.</strong></p>
+            <h2>Blog for teatime</h2>
+            <h3>1. Credit Assignment</h3>
+            <p>Let me begin with an example showing what the problem of credit assignment is (example inspired by watching the FIFA World Cup this summer).  </p>
+            <figure class="soccer-illustration">
+                <img src="sgprop-figures/credit-assignment.jpg" width="1600" height="775" alt="soccer team.">
+            </figure>
+            <p>Messi passes the ball, Ronaldo sends a cross into the box, Haaland takes the shot, but it is saved by Buffon.
+            What should each player learn from this?</p>
+            <p>Perhaps the first pass was too slow, giving the defenders time to recover. Perhaps the cross arrived at an awkward height. Perhaps both passes were excellent and the striker simply missed. Or perhaps everyone did something reasonable and the goalkeeper made a good save.</p>
+            <p>The result is caused by all players&#39; behaviors across many steps, and  the lesson for each player is harder to extract from a single trajectory. It may be fine if we can somehow backprop the distance from the ball to Buffon&#39;s hand to each player, which is a richer signal than the scalar reward of goal/no goal, but now imagine there are billions of players...still hard!</p>
+            <p>This is the <strong>credit assignment problem</strong>: many components contribute to an outcome, the whole system receives feedback, and each component needs to work out how to improve.</p>
+            <figure>
+                <img src="sgprop-figures/credit-assignment-graph.png" width="1390" height="480" alt="A computational graph receives global feedback at its output. A highlighted internal node must determine how to adjust its behavior.">
+                <figcaption>
+                    <em>The output receives global feedback. What should each component <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> learn from it?</em>
+                </figcaption>
+            </figure>
+            <p>Credit assignment is a classical problem that has appeared in many research fields. In RL, it is the problem of rewards arriving long after the actions that earned them, which is what motivated temporal-difference learning (<a href="https://doi.org/10.1007/BF00115009">Sutton, 1988</a>). In neuroscience, it is the question of how a brain, with mostly local synapses and a few broadcast signals, figures out which of its countless connections to change. Two well-known threads of that story are the discovery that dopamine neurons fire in a way that looks like a TD error (<a href="https://doi.org/10.1126/science.275.5306.1593">Schultz, Dayan &amp; Montague, 1997</a>) and the long-running debate over whether the brain could implement anything like backprop (<a href="https://doi.org/10.1038/s41583-020-0277-3">Lillicrap et al., 2020</a>). Artificial neural networks faced the same problem, and many learning rules were proposed along the way, but the field has overwhelmingly settled on one of them: backpropagation (<a href="https://www.osti.gov/etdeweb/biblio/5080493">Werbos, 1982</a>, <a href="https://www.nature.com/articles/323533a0">Rumelhart, Hinton &amp; Williams, 1986</a>). </p>
+            <p>Speaking of this, I have to mention a historical fact that I, as Gen Z, found surprising when I first discovered it. REINFORCE, which today we think of as <em>the</em> textbook policy-gradient algorithm of reinforcement learning, was originally proposed as a way to train neural networks (<a href="https://doi.org/10.1007/BF00992696">Williams, 1992</a>). Its author, Ronald Williams, is the same Williams who co-authored the backprop paper with Rumelhart and Hinton.</p>
+            <p>Anyways, while RL and neuroscience keep the choice of credit assignment mechanism in active research, in deep learning we often start by assuming that choice has already been made, and there just seem to be no better alternatives than BP. </p>
+            <p>But, again, imagine the picture of billions of neurons across many layers, all learning with a single final loss which is a result of their combined activity.  We have to ask: </p>
+            <p><strong>Is backpropagation really efficient for credit assignment? Or, what&#39;s the alternative?</strong></p>
+            <h3>2. A clue from reinforcement learning</h3>
+            <p>An agent moves through a sequence of states, with a reward only at the end. At an intermediate state, we would like to estimate the reward the agent should expect from there.</p>
+            <p>The simplest idea is to finish the episode and use the reward that actually arrived. Average these outcomes over repeated visits, and we obtain a <strong>Monte Carlo (MC)</strong> value estimate. This seems entirely sensible. We use what happened.</p>
+            <p>But suppose an excellent position is followed by an unlucky sequence of events. The final reward may be a poor description of how promising that position usually is. For long trajectories, we need sufficiently many episodes for the uncertainty to average out.</p>
+            <p>In RL, the golden alternative to MC is temporal difference (TD) learning (<a href="https://link.springer.com/article/10.1007/BF00115009">Sutton, 1988</a>): at the next state, we already have a prediction of the eventual reward. We can use that prediction to help train the estimate at the current state. The idea of TD sits at the core of many popular RL methods today. </p>
+            <div class="figure-pair">
+                <figure>
+                    <img src="sgprop-figures/monte-carlo.png" width="1400" height="290" alt="Monte Carlo value estimation uses the observed final reward as a target for an earlier state&#39;s value estimate.">
+                    <figcaption>
+                        <em>Monte Carlo: use the final outcome of the trajectory.</em>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="sgprop-figures/temporal-difference.png" width="1400" height="303" alt="Temporal-difference learning uses the next state&#39;s predicted value to train the current state&#39;s value estimate.">
+                    <figcaption>
+                        <em>TD: the current state&#39;s value function uses the next state&#39;s prediction as a target (bootstrapping).</em>
+                    </figcaption>
+                </figure>
+            </div>
+            <p>Now, let&#39;s replace the scalar rewards by vector gradients. A neural network computes through its layers and obtains a differentiable loss.
+            <strong>Backpropagation (BP)</strong> directly calculates the gradient of the final loss w.r.t. every layer&#39;s representation and every parameter. This is like the Monte Carlo! </p>
+            <p>For vectorized feedback,  a TD-like alternative would let a layer predict its expected gradient feedback and learn the prediction from its next layer&#39;s local prediction. This turns out to be <strong>synthetic gradient (SG)</strong>.</p>
+            <div class="figure-pair">
+                <figure>
+                    <img src="sgprop-figures/backpropagation.png" width="1400" height="267" alt="Backpropagation transports the terminal loss gradient through all later layers to provide an exact gradient for the current layer.">
+                    <figcaption>
+                        <em>Backpropagation: directly calculate the exact gradient of the final loss w.r.t. every component.</em>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="sgprop-figures/synthetic-gradients.png" width="1400" height="283" alt="Synthetic gradient predictors supply local feedback. A downstream prediction can be mapped backward through a local derivative to train an earlier predictor.">
+                    <figcaption>
+                        <em>Synthetic gradients: the current layer&#39;s predicted gradient uses the next layer&#39;s prediction as a target (bootstrapping).</em>
+                    </figcaption>
+                </figure>
+            </div>
+            <p>The parallel is almost exact:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">What we estimate</th>
+                        <th scope="col">Use feedback from the sampled outcome</th>
+                        <th scope="col">Bootstrap from a downstream prediction</th>
+                    </tr>
+                </thead>
+                <tbody><tr>
+                <td>Expected future reward</td>
+                <td>Monte Carlo (MC)</td>
+                <td>Temporal difference (TD)</td>
+            </tr>
+            <tr>
+                <td>Expected gradient feedback</td>
+                <td>Backpropagation (BP)</td>
+                <td>Synthetic gradients (SG)</td>
+            </tr>
+            </tbody></table>
+            <p><em><strong>SG is the gradient version of TD.</strong></em></p>
+            <p>SG were originally introduced to decouple computation and allow asynchronous training, where their connection to TD learning was also noted early on (<a href="https://proceedings.mlr.press/v70/jaderberg17a.html">Jaderberg et al., 2017</a>). Follow-up work studied convergence and learned representations (<a href="https://proceedings.mlr.press/v70/czarnecki17a.html">Czarnecki et al., 2017</a>), formalized synthetic gradients specifically as a gradient critic (<a href="https://proceedings.mlr.press/v89/weber19a/weber19a.pdf#page=6">Weber et al., 2019</a>),  and developed online recurrent learning methods (<a href="https://arxiv.org/abs/2401.07044">Pemberton and Costa, 2024</a>). These works show why local prediction can be useful for asynchronous or decoupled computations.
+            However, the TD analogy perspective, as also noted by prior work, has received limited study. Overall, as limited clear advantage over <em>unconstrained</em> backpropagation is established, the topic has gradually fallen out of favor. </p>
+            <p>But this TD-SG connection still suggests a potential benefit beyond decoupled computation. And how large can this potential benefit be? These lead to the central question we investigate in this work:</p>
+            <p><strong><em>When and how do local synthetic gradients help?</em></strong></p>
+            <h3>3. When and how do local synthetic gradients help?</h3>
+            <p>Let us turn the analogy into a question we can study formally. We will first define what the gradients estimate, then introduce two conditions that govern the comparison. Theorems 1–3 tell us what happens in the different regimes.</p>
+            <p><em>Disclaimer: unavoidably, I have to be loose and conceptual in terms of the definitions in the blog. Please refer to the paper for the formal definitions.</em></p>
+            <h4>3.1 Problem definition: gradient estimation on a computational graph</h4>
+            <p>Consider a differentiable computational graph. Sample an input <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>∼</mo><mi mathvariant="script">D</mi></mrow><annotation encoding="application/x-tex">x_0\sim\mathcal D</annotation></semantics></math>, let the nodes compute, and obtain feedback at the output. For a node <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> with parameters <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">\theta_v</annotation></semantics></math>, BP and SG give two ways to produce a parameter-gradient estimate.</p>
+            <figure>
+                <img src="sgprop-figures/computational-graph.png" width="1400" height="523" alt="A sampled input passes through a computational graph. Backpropagated and synthetic feedback give two gradient estimates for the parameters of the highlighted node.">
+                <figcaption>
+                    <em>The red and green routes estimate the same expected parameter gradient at <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math>.</em>
+                </figcaption>
+            </figure>
+            <p>Freeze the network&#39;s parameters. In the loss-based setting, the estimation target is</p>
+            <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mi>v</mi></msub><mo>:</mo><mo>=</mo><msub><mi mathvariant="normal">∇</mi><msub><mi>θ</mi><mi>v</mi></msub></msub><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">]</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\mu_v:=\nabla_{\theta_v}\mathbb E[\ell].</annotation></semantics></math></div>
+            <p>For one sample, BP calculates <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><msub><mi>θ</mi><mi>v</mi></msub></msub><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\nabla_{\theta_v}\ell</annotation></semantics></math> exactly. But the input, feedback, or computation can vary across samples. <strong>Although unbiased and exact, a sampled BP gradient can still be a noisy estimate of the expected gradient.</strong> </p>
+            <p>For SG, let <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">z_v</annotation></semantics></math> denote the local information at a node and <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">x_v</annotation></semantics></math> its activation. Its local gradient predictor satisfies</p>
+            <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>v</mi></msub><mo stretchy="false">(</mo><msub><mi>z</mi><mi>v</mi></msub><mo stretchy="false">)</mo><mo>≈</mo><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msub><mi mathvariant="normal">∇</mi><msub><mi>x</mi><mi>v</mi></msub></msub><mi mathvariant="normal">ℓ</mi><mo>∣</mo><msub><mi>z</mi><mi>v</mi></msub><mo stretchy="false">]</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">h_v(z_v)\approx\mathbb{E}[\nabla_{x_v}\ell\mid z_v],</annotation></semantics></math></div>
+            <p>and learns by bootstrapping from downstream synthetic gradients. </p>
+            <p>Compare the two propagation rules using the same number <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> of independent samples. Write the gradient estimator <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover accent="true"><mi>g</mi><mo stretchy="true">^</mo></mover><mi>v</mi><mi>θ</mi></msubsup></mrow><annotation encoding="application/x-tex">\widehat g^{\theta}_{v}</annotation></semantics></math> for their average parameter-gradient estimate, either from BP or SG. </p>
+            <p>We study the mean squared error (MSE) of these gradient estimators:</p>
+            <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mi>v</mi><mn>2</mn></msubsup><mo>:</mo><mo>=</mo><mi mathvariant="double-struck">E</mi><msubsup><mrow><mo fence="true">∥</mo><msubsup><mover accent="true"><mi>g</mi><mo stretchy="true">^</mo></mover><mi>v</mi><mi>θ</mi></msubsup><mo>−</mo><msub><mi>μ</mi><mi>v</mi></msub><mo fence="true">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Delta^2_{v}
+            :=\mathbb E\left\|\widehat g^{\theta}_{v}-\mu_v\right\|_2^2.</annotation></semantics></math></div>
+            <p>Lower MSE means a more accurate gradient estimate for this sampling budget. Our question is: <strong>under what conditions can SG achieve lower gradient-estimation MSE than BP?</strong></p>
+            <h4>3.2 Conditions: uncertainty and sufficient local information</h4>
+            <p>It turns out that two conditions govern the comparison. The two conditions are sketched below (again, please refer to the paper for formal definitions). </p>
+            <p><strong>Condition (A): there are uncertainty sources in gradient feedback.</strong> Any of the following can provide uncertainty:</p>
+            <ul>
+                <li><strong>(A.1) Stochastic terminal feedback:</strong> uncertainty comes from external feedback. The same network output can receive different feedback, as with a sampled reward.</li>
+                <li><strong>(A.2) Stochastic internal computation:</strong> uncertainty comes from random choices inside the network.</li>
+                <li><strong>(A.3) Sparse connectivity:</strong> uncertainty comes from information outside a node&#39;s local view. Its incoming gradient can depend on inputs or activity it does not observe.</li>
+            </ul>
+            <p>I think the third case is particularly interesting. Even if the whole network and feedback are deterministic, a node seeing only part of the computation can receive different feedback for the same local observation. </p>
+            <p>Condition (A) identifies room for variance reduction. Whether we can use that room safely depends on a second condition.</p>
+            <p><strong>Condition (B): a node&#39;s local information is sufficient for its mean gradient feedback.</strong> Once we know its local observation <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">z_v</annotation></semantics></math>, adding the relevant upstream context does not change the expected incoming gradient. This is like a weak Markov assumption: the local observation captures the conditional mean needed for learning, while other aspects of the feedback may remain uncertain.
+            Think of a specialist solving one subtask. Its own inputs may tell it what feedback to expect on average, even while many other things vary elsewhere in the system.</p>
+            <!-- There is a useful distinction here. Condition (A) says there is variation we might average over. Condition (B) says the local description preserves the mean feedback that matters. Without sufficient information, we might pool situations that actually require different updates. -->
+
+            <h4>3.3 Theorems 1–3: the high-level picture</h4>
+            <p>The three theorems move from an idealized comparison to imperfect local prediction:</p>
+            <ul>
+                <li><strong>Theorem 1: when BP is optimal.</strong> Without (A), and with (B), BP has the lowest gradient-estimation MSE among all conditionally unbiased gradient estimators. This is basically the case where the task is clean and the network is deterministic and fully connected.  </li>
+                <li><strong>Theorem 2: when oracle SG helps.</strong> With (A), (B), and effective gradient uncertainty, oracle SG is unbiased and helps in variance reduction. </li>
+                <li><strong>Theorem 3: when imperfect SG helps.</strong> Relax condition (B) and allow approximate SG. In this case, a mixture of SG and BP can improve gradient estimation MSE through a better bias-variance trade-off.</li>
+            </ul>
+            <h4>3.4 Insights from Theorems 1–3</h4>
+            <p>Essentially, this is a bias–variance tradeoff. For the average of <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> independent samples from a fixed gradient-estimation rule,</p>
+            <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="normal">Δ</mi><mn>2</mn></msup><mo>=</mo><mtext>squared bias</mtext><mo>+</mo><mfrac><mtext>single-sample total variance</mtext><mi>n</mi></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Delta^2
+            =\text{squared bias}+\frac{\text{single-sample total variance}}{n}.</annotation></semantics></math></div>
+            <p>BP is unbiased but can suffer from high variance. SG can reduce variance, but bootstrapping predictions can introduce bias. <strong>Condition (A) creates room for variance reduction; condition (B) helps keep SG&#39;s bias small.</strong> Overall, with both (A) and (B), SG can help with better gradient estimation. </p>
+            <p>How large can the resulting MSE gap be, especially when the predictors must themselves be learned from data? We investigate this in an expert-network example.</p>
+            <h4>3.5 Theorem 4: an expert network example</h4>
+            <p>Consider a shared representation with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> binary features. Several experts read from it, but each expert uses only <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> coordinates and solves an independent subtask. Its expected feedback depends only on those local features.</p>
+            <figure>
+                <img src="sgprop-figures/expert-network.png" width="1400" height="381" alt="A shared representation feeds expert nodes, each observing a subset of its features. Independent subtask outputs receive noisy feedback.">
+                <figcaption>
+                    <em>Each expert observes <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> of the representation&#39;s <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> features. We study gradient estimation for the shared representation&#39;s parameters.</em>
+                </figcaption>
+            </figure>
+            <p>We assume a tabular-like setting where there are <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">2^d</annotation></semantics></math> possible inputs. An individual expert can distinguish only <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">2^k</annotation></semantics></math> local patterns. Therefore, if we sample each of the <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">2^d</annotation></semantics></math> possible inputs once, each expert sees each of its local inputs <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2^{d-k}</annotation></semantics></math> times. This is the same kind of pooling intuition behind TD&#39;s statistical benefits (<a href="https://proceedings.mlr.press/v202/cheikhi23a.html">Cheikhi and Russo, 2023</a>). </p>
+            <p>We can show that, with independent gradient feedback stochasticity, SG&#39;s gradient estimation MSE can be arbitrarily smaller than BP&#39;s, depending on the dimension reduction. </p>
+            <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">P</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msup><mn>2</mn><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></msup><msubsup><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">G</mi></mrow><mn>2</mn></msubsup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Delta^2_{\mathrm{BP}}
+            =2^{d-k}\Delta^2_{\mathrm{SG}}.</annotation></semantics></math></div>
+            <p>The numerical examples follow these theoretical results. First, the expert-network simulation checks Theorem 4&#39;s counting argument: the measured MSE ratio follows the predicted growth with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d-k</annotation></semantics></math>.</p>
+            <figure class="expert-simulation">
+                <img src="sgprop-figures/expert-network-mse.png" width="1296" height="900" alt="The ratio of backpropagation MSE to synthetic-gradient MSE increases with representation dimension, following the theoretical state-pooling prediction.">
+                <figcaption>
+                    <em>Expert-network simulation: the MSE ratio follows the predicted factor <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2^{d-k}</annotation></semantics></math>.</em>
+                </figcaption>
+            </figure>
+            <p>We also test SG in sparsely connected neural networks in two simulated settings: contextual bandits and partially observable maze navigation. In both settings, the results reflect our theoretical findings: <strong>synthetic gradient propagation learned faster than BP when non-trivial gradient uncertainty is present.</strong> Please refer to the paper for details. </p>
+            <p>Let us now turn to the takeaways and what is needed for SG&#39;s benefits to be practical. </p>
+            <h3>4. Takeaways and Final Remarks</h3>
+            <p>Back to the question: from a credit assignment perspective, is BP good, and how do we compare it to SG, the gradient version of TD? </p>
+            <p>In this work, we did some theoretical analysis investigating this question by comparing their gradient estimation MSE. The takeaways are really the existence of a regime where local synthetic gradients can be more sample efficient in gradient estimations than BP, and the conditions when that could happen, as shown below.</p>
+            <figure class="takeaway-figure">
+                <img src="sgprop-figures/gradient-estimation-regimes.jpg" width="1000" height="981" alt="takeaways">
+                <div>
+                    <p><strong>When is SG more likely to be sample efficient than BP?</strong></p>
+                    <dl>
+                        <dt>Task</dt>
+                        <dd>(A. 1) Few data or learning signal is noisy</dd>
+                        <dt>Architecture</dt>
+                        <dd>(A. 2) Stochastic computation</dd>
+                        <dd>(A. 3) Sparsely connected network</dd>
+                        <dt>Training</dt>
+                        <dd>(B) informative local representations</dd>
+                    </dl>
+                </div>
+                <figcaption>
+                    <em>Figure: There exists a regime where local synthetic gradients (SG) can be more sample efficient in gradient estimation.</em>
+                </figcaption>
+            </figure>
+            <p>Finally, beyond this work, I think making SG’s advantage practical may require new architectures and training design. But, <strong>BP may not be the most sample efficient learning rule after all.</strong></p>
+            <pre><code>@inproceedings{
+zhang2026is,
+title={Is Backpropagation Optimal? When Synthetic Gradients Improve Sample Efficiency},
+author={Yibo Jacky Zhang and Zeyu Tang and Sanmi Koyejo},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026}
+}
+</code></pre>
         </article>
     </main>
 </body>
