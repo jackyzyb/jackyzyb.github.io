@@ -57,7 +57,7 @@
             What should each player learn from this?</p>
             <p>Perhaps the first pass was too slow, giving the defenders time to recover. Perhaps the cross arrived at an awkward height. Perhaps both passes were excellent and the striker simply missed. Or perhaps everyone did something reasonable and the goalkeeper made a good save.</p>
             <p>The result is caused by all players&#39; behaviors across many steps, and  the lesson for each player is harder to extract from a single trajectory. It may be fine if we can somehow backprop the distance from the ball to Buffon&#39;s hand to each player, which is a richer signal than the scalar reward of goal/no goal, but now imagine there are billions of players...still hard!</p>
-            <p>This is the <strong>credit assignment problem</strong>: many components contribute to an outcome, the whole system receives feedback, and each component needs to work out how to improve.</p>
+            <p>This is the <strong>credit assignment problem</strong>: many components contribute to an outcome over a long trajectory; when the system receives global feedback at the end, each component needs to figure out what earlier actions mattered and how to improve.</p>
             <figure>
                 <img src="sgprop-figures/credit-assignment-graph.png" width="1390" height="480" alt="A computational graph receives global feedback at its output. A highlighted internal node must determine how to adjust its behavior.">
                 <figcaption>
