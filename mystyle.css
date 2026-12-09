@@ -640,6 +640,13 @@ summary:hover .disclosure-title {
     font-size: 1.15em;
 }
 
+.takeaway-figure dd,
+.takeaway-figure dl + p {
+    font: inherit;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 .takeaway-figure dl + p {
     margin-block: 1rem 0;
 }

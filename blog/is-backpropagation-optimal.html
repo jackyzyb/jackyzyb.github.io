@@ -19,7 +19,7 @@
             <header class="article-intro">
                 <h1>Should Every Neuron Learn from the Same Global Loss?</h1>
                 <div class="byline">By <a href="https://yiboz.me/" rel="author">Yibo Jacky Zhang</a> · <time datetime="2026-12">Dec 2026</time></div>
-                <p>A puzzle bothered me so much that I had to dig into it. I ended up writing a paper with Zeyu and my advisor Sanmi, to get the puzzle out of my head. Unfortunately, it raised more questions than it answered.</p>
+                <p>A puzzle bothered me so much that I had to dig into it. I ended up writing a paper with <a href="https://zeyu.one">Zeyu</a> and my advisor <a href="https://cs.stanford.edu/~sanmi/">Sanmi</a>, to get the puzzle out of my head. Unfortunately, it raised more questions than it answered.</p>
                 <p>Nonetheless, I want to share with you the puzzle that bugs me: <strong><em>from a credit assignment perspective, something about backprop feels off!</em></strong> Let me explain.</p>
                 <p class="paper-citation">This post is based on <cite><a href="https://arxiv.org/abs/2605.27946">Is Backpropagation Optimal? When Synthetic Gradients Improve Sample Efficiency</a></cite> by Yibo Jacky Zhang, Zeyu Tang, and Sanmi Koyejo. NeurIPS 2026.</p>
             </header>
@@ -62,11 +62,11 @@
                             <dt>Training</dt>
                             <dd>(B) informative local representations</dd>
                         </dl>
-                        <p>(A) describes settings where BP gradient estimates can have high variance. Under (B), SG&#39s bootstrapping can produce local gradient predictions with low bias while reducing variance. </p>
+                        <p>Here, (A) describes settings where BP gradient estimates can have high variance. Under (B), SG&#39;s bootstrapping can produce local gradient predictions with low bias while reducing variance. </p>
                     </div>
-                    <figcaption>
+                    <!-- <figcaption>
                         <em>Figure: There exists a regime where local synthetic gradients (SG) can be more sample efficient in gradient estimation.</em>
-                    </figcaption>
+                    </figcaption> -->
                 </figure>
                 <p>Finally, beyond this work, I think making SG’s advantage practical may require new architectures and training design. But, <strong>BP may not be the most sample efficient learning rule after all.</strong></p>
             </section>
@@ -258,11 +258,11 @@
                         <dt>Training</dt>
                         <dd>(B) informative local representations</dd>
                     </dl>
-                    <p>(A) describes settings where BP gradient estimates can have high variance. Under (B), SG&#39s bootstrapping can produce local gradient predictions with low bias while reducing variance. </p>
+                    <p>Here, (A) describes settings where BP gradient estimates can have high variance. Under (B), SG&#39;s bootstrapping can produce local gradient predictions with low bias while reducing variance. </p>
                 </div>
-                <figcaption>
+                <!-- <figcaption>
                     <em>Figure: There exists a regime where local synthetic gradients (SG) can be more sample efficient in gradient estimation.</em>
-                </figcaption>
+                </figcaption> -->
             </figure>
 
             <p>
