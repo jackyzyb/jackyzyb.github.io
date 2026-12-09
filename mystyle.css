@@ -635,9 +635,13 @@ summary:hover .disclosure-title {
     line-height: 1.45;
 }
 
-.takeaway-figure p {
+.takeaway-figure p:first-child {
     font-family: var(--display-font);
     font-size: 1.15em;
+}
+
+.takeaway-figure dl + p {
+    margin-block: 1rem 0;
 }
 
 .takeaway-figure dt {

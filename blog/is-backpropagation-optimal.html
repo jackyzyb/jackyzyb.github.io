@@ -26,10 +26,27 @@
 
             <h2>Blog but I respect your time</h2>
             <p>In neural networks, the final loss term is the collective result of an enormous number of neurons across many layers. Backpropagation (BP) directly uses the same global final loss term to adjust every neuron&#39;s behavior: each of them calculates the derivative of the same global loss term.     
-            It's like, to exaggerate a bit, every employee at a big company learned their job by staring at the stock price, rather than from their manager's sense of what their work is worth.
+            It&#39s like, to exaggerate a bit, every employee at a big company learned their job by staring at the stock price, rather than from their manager&#39s sense of what their work is worth.
             From a credit assignment perspective, this is weird. </p>
             <p>So what&#39;s the alternative? Credit assignment has been a longstanding problem in reinforcement learning and neuroscience. For example, in RL, directly using the observed reward is referred to as a Monte Carlo (MC) method. The classic alternative is temporal difference (TD) learning (<a href="https://doi.org/10.1007/BF00115009">Sutton, 1988</a>), which sits at the core of many popular RL methods today. Well, it turns out there&#39;s a gradient version of TD learning, called synthetic gradients (SG) (<a href="https://proceedings.mlr.press/v70/jaderberg17a.html">Jaderberg et al., 2017</a>, <a href="https://proceedings.mlr.press/v70/czarnecki17a.html">Czarnecki et al., 2017</a>), which has fallen out of favor, as limited advantages were discovered over unconstrained BP. </p>
+            
+            <div class="figure-pair">
+                <figure>
+                    <img src="sgprop-figures/backpropagation.png" width="1400" height="267" alt="Backpropagation transports the terminal loss gradient through all later layers to provide an exact gradient for the current layer.">
+                    <figcaption>
+                        <em><strong>BP</strong>: directly calculate the exact gradient of the final loss w.r.t. every component.</em>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="sgprop-figures/synthetic-gradients.png" width="1400" height="283" alt="Synthetic gradient predictors supply local feedback. A downstream prediction can be mapped backward through a local derivative to train an earlier predictor.">
+                    <figcaption>
+                        <em><strong>SG</strong>: the current layer&#39;s predicted gradient uses the next layer&#39;s prediction as a target (bootstrapping).</em>
+                    </figcaption>
+                </figure>
+            </div>
+
             <p><strong>But why is TD useful while SG, as the gradient version of TD, seems not? Or, when and how can SG be useful?</strong> </p>
+
             <section class="short-takeaways" aria-label="Takeaways">
                 <p><strong>Takeaways.</strong> In this work, we did theoretical analysis investigating this question by comparing their gradient estimation MSE. The takeaways are really the existence of a regime where local synthetic gradients can be more sample efficient in gradient estimations than BP, and the conditions when that could happen, as shown below.</p>
                 <figure class="takeaway-figure">
@@ -45,6 +62,7 @@
                             <dt>Training</dt>
                             <dd>(B) informative local representations</dd>
                         </dl>
+                        <p>(A) describes settings where BP gradient estimates can have high variance. Under (B), SG&#39s bootstrapping can produce local gradient predictions with low bias while reducing variance. </p>
                     </div>
                     <figcaption>
                         <em>Figure: There exists a regime where local synthetic gradients (SG) can be more sample efficient in gradient estimation.</em>
@@ -95,7 +113,7 @@
             </div>
             <p>Now, let&#39;s replace the scalar rewards by vector gradients. A neural network computes through its layers and obtains a differentiable loss.
             <strong>Backpropagation (BP)</strong> directly calculates the gradient of the final loss w.r.t. every layer&#39;s representation and every parameter. This is like the Monte Carlo! </p>
-            <p>For vectorized feedback,  a TD-like alternative would let a layer predict its expected gradient feedback and learn the prediction from its next layer&#39;s local prediction. This turns out to be <strong>synthetic gradient (SG)</strong>.</p>
+            <p>For gradient feedback,  a TD-like alternative would let a layer predict its expected gradient feedback and learn the prediction from its next layer&#39;s local prediction. This turns out to be <strong>synthetic gradient (SG)</strong>.</p>
             <div class="figure-pair">
                 <figure>
                     <img src="sgprop-figures/backpropagation.png" width="1400" height="267" alt="Backpropagation transports the terminal loss gradient through all later layers to provide an exact gradient for the current layer.">
@@ -106,7 +124,7 @@
                 <figure>
                     <img src="sgprop-figures/synthetic-gradients.png" width="1400" height="283" alt="Synthetic gradient predictors supply local feedback. A downstream prediction can be mapped backward through a local derivative to train an earlier predictor.">
                     <figcaption>
-                        <em><strong>SG</strong> the current layer&#39;s predicted gradient uses the next layer&#39;s prediction as a target (bootstrapping).</em>
+                        <em><strong>SG</strong>: the current layer&#39;s predicted gradient uses the next layer&#39;s prediction as a target (bootstrapping).</em>
                     </figcaption>
                 </figure>
             </div>
@@ -206,7 +224,7 @@
             =2^{d-k}\Delta^2_{\mathrm{SG}}.</annotation></semantics></math></div>
             <h4>3.5 Numerical simulation</h4>
             <p>The numerical examples follow these theoretical results. First, the expert-network simulation checks Theorem 4&#39;s counting argument: the measured MSE ratio follows the predicted growth with <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d-k</annotation></semantics></math>.
-            We also test SG in sparsely connected neural networks in two simulated settings: contextual bandits and POPGym (<a href="https://arxiv.org/pdf/2303.01859">Morad, 2023</a>) partially observable maze navigation. In both settings, the results reflect our theoretical findings: synthetic gradient propagation learned with fewer samples seen than BP when non-trivial gradient uncertainty is present. However, <em>this current implementation is difficult to work with models and tasks at a practical scale</em>. I'll explain why and what it would need for SG&#39;s theoretical benefits to be practical in the next section.  </p>
+            We also test SG in sparsely connected neural networks in two simulated settings: contextual bandits and POPGym (<a href="https://arxiv.org/pdf/2303.01859">Morad, 2023</a>) partially observable maze navigation. In both settings, the results reflect our theoretical findings: synthetic gradient propagation learned with fewer samples seen than BP when non-trivial gradient uncertainty is present. However, <em>this current implementation is difficult to work with models and tasks at a practical scale</em>. I&#39ll explain why and what it would need for SG&#39;s theoretical benefits to be practical in the next section.  </p>
             <div class="simulation-figures">
                 <figure>
                     <img src="sgprop-figures/expert-network-mse.png" width="1296" height="900" alt="The ratio of backpropagation MSE to synthetic-gradient MSE increases with representation dimension, following the theoretical state-pooling prediction.">
@@ -240,6 +258,7 @@
                         <dt>Training</dt>
                         <dd>(B) informative local representations</dd>
                     </dl>
+                    <p>(A) describes settings where BP gradient estimates can have high variance. Under (B), SG&#39s bootstrapping can produce local gradient predictions with low bias while reducing variance. </p>
                 </div>
                 <figcaption>
                     <em>Figure: There exists a regime where local synthetic gradients (SG) can be more sample efficient in gradient estimation.</em>
@@ -247,10 +266,10 @@
             </figure>
 
             <p>
-                Stepping back, here's how I'd sum up what we found: synthetic gradients, as a gradient version of TD, may have a role in sample efficiency that hasn't gotten much attention yet. SG is most likely to help when the feedback is noisy (A.1), when neurons are stochastic (A.2), when neurons are sparsely connected (A.3), and when each neuron is specialized enough that its local view tells it what to expect (B). 
+                Stepping back, here&#39s how I&#39d sum up what we found: synthetic gradients, as a gradient version of TD, may have a role in sample efficiency that hasn&#39t gotten much attention yet. SG is most likely to help when the feedback is noisy (A.1), when neurons are stochastic (A.2), when neurons are sparsely connected (A.3), and when each neuron is specialized enough that its local view tells it what to expect (B). 
             </p>
             <p>
-                That said, as I warned at the beginning, the work raises more questions than it answers. For example, (B) is a strong condition, and we don't yet know how to make it hold in modern networks to benefit SG. And Condition (A) hints at networks that may look more like biological neural networks than like the ones we use in AI. What would that mean? Well, making SG’s advantage practical may require new training and architecture design. But the puzzle itself now feels more real: <strong> backprop may not be the most sample-efficient learning rule after all.</strong>
+                That said, as I warned at the beginning, the work raises more questions than it answers. For example, (B) is a strong condition, and we don&#39t yet know how to make it hold in modern networks to benefit SG. And Condition (A) hints at networks that may look more like biological neural networks than like the ones we use in AI. What would that mean? Well, making SG’s advantage practical may require new training and architecture design. But the puzzle itself now feels more real: <strong> backprop may not be the most sample-efficient learning rule after all.</strong>
             </p>
             
             <pre><code>@inproceedings{
