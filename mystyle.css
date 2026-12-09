@@ -676,20 +676,8 @@ summary:hover .disclosure-title {
 }
 
 @media (max-width: 36rem) {
-    .blog-post {
-        font-size: 1rem;
-    }
-
-    .blog-post h1 {
-        font-size: 1.625rem;
-    }
-
-    .blog-post h2 {
-        font-size: 1.4375rem;
-    }
-
-    .blog-post h3 {
-        font-size: 1.25rem;
+    .article-intro > p:not(.paper-citation) {
+        font-size: 16px;
     }
 
     .blog-post .takeaway-figure {
